@@ -1,0 +1,34 @@
+<script setup lang="ts">
+import type { Event } from '@/types'
+defineProps<{
+  event: Event
+}>()
+</script>
+
+<template>
+  <RouterLink class="event-link" :to="{ name: 'event-detail-view', params: { id: event.id } }">
+    <div v-if="event" class="event-card">
+      <h1>{{ event.title }}</h1>
+      <p>{{ event.time }} on {{ event.date }} @ {{ event.location }}</p>
+      <p>{{ event.description }}</p>
+    </div>
+  </RouterLink>
+</template>
+
+<style scoped>
+.event-card {
+  padding: 20px;
+  width: 250px;
+  cursor: pointer;
+  border: 1px solid #39495c;
+  margin-bottom: 18px;
+}
+.event-card:hover {
+  transform: scale(1.01);
+  box-shadow: 0 3px 12px 0 rgba(0, 0, 0, 0.2);
+}
+.event-link {
+  text-decoration: none;
+  color: #2c3e50;
+}
+</style>
